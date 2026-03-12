@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FaDownload, FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiGmail } from 'react-icons/si';
-import resumePdf from '../assets/Eswar_Reddy_Resume.pdf';
+import resumePdf from '../assets/Eswar-Reddy-Resume.pdf';
 
 const Hero = () => {
   const bioText = "I am an aspiring frontend developer with experience building AI powered web applications using React and FastAPI. I enjoy creating modern web interfaces and working with backend technologies. I also have knowledge in manual and automation testing.";
