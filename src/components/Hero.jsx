@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FaDownload, FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiGmail } from 'react-icons/si';
+import resumePdf from '../assets/Eswar_Reddy_Resume.pdf';
 
 const Hero = () => {
   const bioText = "I am an aspiring frontend developer with experience building AI powered web applications using React and FastAPI. I enjoy creating modern web interfaces and working with backend technologies. I also have knowledge in manual and automation testing.";
@@ -67,7 +68,7 @@ const Hero = () => {
         Hi, I'm <span className="neon-text italic">Eswar Reddy N</span>
       </motion.h1>
 
-      <motion.div
+      <motion.p
         variants={sentenceVariants}
         initial="hidden"
         animate="visible"
@@ -78,7 +79,7 @@ const Hero = () => {
             {word}
           </motion.span>
         ))}
-      </motion.div>
+      </motion.p>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -87,7 +88,7 @@ const Hero = () => {
         className="flex flex-wrap justify-center gap-6"
       >
         <a
-          href="/resume.pdf"
+          href={resumePdf}
           download="Eswar_Reddy_Resume.pdf"
           className="px-10 py-4 bg-gradient-to-r from-primary via-secondary to-accent rounded-full font-bold text-black hover:scale-110 transition-all shadow-2xl shadow-primary/30 active:scale-95 flex items-center"
         >
