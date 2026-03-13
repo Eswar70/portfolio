@@ -1,35 +1,35 @@
 import React from 'react';
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { SiGmail } from 'react-icons/si';
 
 const Footer = () => {
   return (
-    <footer className="border-t border-white/5 pt-20 pb-10 bg-black/30 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-10">
-          <div className="text-center md:text-left flex flex-col items-center md:items-start">
-            <h2 className="text-2xl font-bold neon-text mb-4 tracking-tighter text-center md:text-left">ERN</h2>
-            <p className="text-gray-500 max-w-sm italic text-center md:text-left">
-              Merging Electrical Engineering logic with Modern AI Web Solutions. Let's engineer the future together.
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center md:items-end gap-6">
-            <div className="flex gap-6 text-2xl">
-              <a href="https://github.com/Eswar70" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors"><FaGithub /></a>
-              <a href="https://www.linkedin.com/in/eswar-reddy-narreddy" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors"><FaLinkedin /></a>
-              <a href="mailto:neswar7013@gmail.com" className="hover:text-primary transition-colors"><SiGmail /></a>
+    <footer className="pb-8 pt-10 footer">
+      <div className="container-shell">
+        <div className="section-card rounded-[2rem] px-6 py-8 sm:px-8 sm:py-10">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="text-center lg:text-left">
+              <h2 className="font-['Sora'] text-2xl font-bold tracking-[-0.06em] text-slate-950">Eswar<span className="text-primary">.</span></h2>
+              <p className="mt-3 max-w-md text-sm leading-7 text-slate-600">
+                Frontend development for modern AI products, responsive interfaces, and user flows that hold up across devices.
+              </p>
             </div>
-            <div className="flex gap-6 text-sm text-gray-400 uppercase tracking-widest font-bold">
-              <a href="#about" className="hover:text-white transition-colors">About</a>
-              <a href="#projects" className="hover:text-white transition-colors">Projects</a>
-              <a href="#contact" className="hover:text-white transition-colors">Contact</a>
+            <div className="flex flex-col items-center gap-5 lg:items-end">
+              <div className="flex gap-3">
+                <a href="https://github.com/Eswar70" target="_blank" rel="noreferrer" className="social-button"><FaGithub /></a>
+                <a href="https://www.linkedin.com/in/eswar-reddy-narreddy" target="_blank" rel="noreferrer" className="social-button"><FaLinkedin /></a>
+                <a href="mailto:neswar7013@gmail.com" className="social-button"><SiGmail /></a>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500 lg:justify-end">
+                <a href="#about" className="transition-colors hover:text-primary">About</a>
+                <a href="#projects" className="transition-colors hover:text-primary">Projects</a>
+                <a href="#contact" className="transition-colors hover:text-primary">Contact</a>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div className="mt-20 border-t border-white/5 pt-8 text-center text-gray-600 text-xs font-medium tracking-widest uppercase">
-          &copy; {new Date().getFullYear()} Eswar Reddy Narreddy. Built with Neon & Glass.
+          <div className="mt-8 border-t border-slate-200 pt-6 text-center text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+            &copy; {new Date().getFullYear()} Eswar Reddy Narreddy. Built for responsive, modern product presentation.
+          </div>
         </div>
       </div>
     </footer>

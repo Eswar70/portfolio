@@ -55,13 +55,14 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="px-4 md:px-6">
-      <div className="text-center mb-16">
-        <h2 className="text-3xl md:text-4xl font-black italic mb-4 tracking-tight">Featured <span className="text-accent underline decoration-primary/30 underline-offset-8">Projects</span></h2>
-        <div className="w-20 h-1 bg-gradient-to-r from-accent to-primary mx-auto rounded-full mt-4"></div>
+    <section id="projects" className="section-shell">
+      <div className="container-shell">
+      <div className="mb-12 space-y-4 text-center lg:text-left">
+        <span className="section-kicker mx-auto lg:mx-0">Selected Work</span>
+        <h2 className="section-heading max-w-3xl">Product builds shaped around clarity, usability, and applied AI.</h2>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-8 md:gap-12">
+      <div className="grid gap-5 xl:grid-cols-2">
         {projects.map((project, idx) => (
           <motion.div
             key={idx}
@@ -70,21 +71,21 @@ const Projects = () => {
             viewport={{ once: true }}
             transition={{ delay: idx * 0.1, duration: 0.6 }}
             onClick={() => handleCardClick(idx)}
-            className={`group relative glass rounded-3xl overflow-hidden transition-all duration-500 shadow-2xl ${activeIndex === idx ? 'neon-border' : 'hover:neon-border'}`}
+            className={`group section-card relative overflow-hidden rounded-[2rem] transition-all duration-500 ${activeIndex === idx ? 'border-primary/40 shadow-[0_22px_60px_rgba(37,99,235,0.16)]' : 'hover:-translate-y-1'}`}
           >
-            <div className="h-64 md:h-72 overflow-hidden relative">
+            <div className="relative h-60 overflow-hidden sm:h-72">
               <img 
                 src={project.image} 
                 alt={project.title} 
                 className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700 ease-in-out"
               />
-              <div className={`absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity duration-500 flex items-center justify-center gap-6 md:gap-8 ${activeIndex === idx ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+              <div className={`absolute inset-0 flex items-center justify-center gap-4 bg-slate-950/62 p-4 backdrop-blur-sm transition-opacity duration-500 sm:gap-6 ${activeIndex === idx ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
                 <a 
                   href={project.github} 
                   target="_blank" 
                   rel="noreferrer" 
                   onClick={(e) => e.stopPropagation()}
-                  className="p-4 bg-white/10 rounded-2xl hover:bg-primary hover:text-black transition-all text-2xl md:text-3xl shadow-xl border border-white/10" 
+                  className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/10 text-xl text-white transition-all hover:bg-white hover:text-slate-950 sm:h-16 sm:w-16 sm:text-2xl" 
                   title="View Source"
                 >
                   <FaGithub />
@@ -94,7 +95,7 @@ const Projects = () => {
                   target="_blank" 
                   rel="noreferrer" 
                   onClick={(e) => e.stopPropagation()}
-                  className="p-4 bg-white/10 rounded-2xl hover:bg-primary hover:text-black transition-all text-2xl md:text-3xl shadow-xl border border-white/10" 
+                  className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/10 text-xl text-white transition-all hover:bg-white hover:text-slate-950 sm:h-16 sm:w-16 sm:text-2xl" 
                   title="Live Demo"
                 >
                   <FaExternalLinkAlt />
@@ -102,21 +103,19 @@ const Projects = () => {
               </div>
             </div>
 
-            <div className="p-6 md:p-10">
-              <div className="flex justify-between items-start mb-4">
-                <h3 className="text-2xl md:text-3xl font-black group-hover:text-primary transition-colors tracking-tight text-center md:text-left w-full">{project.title}</h3>
-              </div>
-              <p className="text-gray-400 mb-6 leading-relaxed text-base md:text-lg text-center md:text-left">{project.description}</p>
+            <div className="p-6 sm:p-8">
+              <h3 className="font-['Sora'] text-2xl font-bold tracking-[-0.04em] text-slate-950 sm:text-3xl">{project.title}</h3>
+              <p className="mb-6 mt-4 text-base leading-7 text-slate-600">{project.description}</p>
               
               {project.credentials && (
-                <div className="mb-8 flex items-center justify-center md:justify-start gap-3 text-xs md:text-sm font-mono text-accent bg-accent/5 p-3 md:p-4 rounded-xl border border-accent/20">
-                  <FaLock className="animate-pulse" /> <span className="break-all">{project.credentials}</span>
+                <div className="mb-6 flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-700 sm:text-sm">
+                  <FaLock /> <span className="break-all">{project.credentials}</span>
                 </div>
               )}
 
-              <div className="flex flex-wrap justify-center md:justify-start gap-2 md:gap-3">
+              <div className="flex flex-wrap gap-2.5">
                 {project.tags.map((tag, tIdx) => (
-                  <span key={tIdx} className="text-[9px] md:text-[11px] font-black px-3 md:px-4 py-1.5 md:py-2 bg-primary/5 rounded-full border border-primary/20 text-primary uppercase tracking-widest hover:bg-primary hover:text-black transition-colors">
+                  <span key={tIdx} className="rounded-full border border-blue-100 bg-blue-50 px-3 py-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-primary sm:text-xs">
                     {tag}
                   </span>
                 ))}
@@ -124,6 +123,7 @@ const Projects = () => {
             </div>
           </motion.div>
         ))}
+      </div>
       </div>
     </section>
   );

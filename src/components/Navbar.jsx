@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaBars, FaTimes } from 'react-icons/fa';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { FaBars, FaGithub, FaLinkedin, FaTimes } from 'react-icons/fa';
 import { SiGmail } from 'react-icons/si';
 
 const Navbar = () => {
@@ -8,15 +8,13 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { name: 'Home', href: '#' },
+    { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
     { name: 'Skills', href: '#skills' },
     { name: 'Projects', href: '#projects' },
@@ -24,70 +22,59 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'glass py-4' : 'bg-transparent py-6'}`}>
-      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          className="text-2xl font-bold neon-text tracking-tighter"
-        >
-          ERN
-        </motion.div>
+    <nav className="fixed inset-x-0 top-0 z-50 px-3 py-3 md:px-6">
+      <div className={`container-shell rounded-[28px] border transition-all duration-300 ${scrolled ? 'border-slate-200/80 bg-white/86 shadow-[0_18px_50px_rgba(15,23,42,0.08)] backdrop-blur-xl' : 'border-transparent bg-white/60 backdrop-blur-md'}`}>
+      <div className="flex items-center justify-between px-4 py-3 md:px-6">
+        <motion.a initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} href="#home" className="font-['Sora'] text-lg font-extrabold tracking-[-0.08em] text-slate-950 md:text-xl">
+          Eswar<span className="text-primary">.</span>
+        </motion.a>
 
-        {/* Desktop Links */}
-        <div className="hidden md:flex items-center space-x-8">
+        <div className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-sm font-medium hover:text-primary transition-colors duration-300"
+              className="text-sm font-semibold text-slate-600 transition-colors duration-300 hover:text-primary"
             >
               {link.name}
             </a>
           ))}
-          <div className="flex items-center space-x-4 border-l border-white/10 pl-8">
-            <a href="https://github.com/Eswar70" target="_blank" rel="noreferrer" className="text-xl hover:text-primary transition-colors" title="GitHub">
-              <FaGithub />
-            </a>
-            <a href="https://www.linkedin.com/in/eswar-reddy-narreddy" target="_blank" rel="noreferrer" className="text-xl hover:text-primary transition-colors" title="LinkedIn">
-              <FaLinkedin />
-            </a>
-            <a href="mailto:neswar7013@gmail.com" className="text-xl hover:text-primary transition-colors" title="Gmail">
-              <SiGmail />
-            </a>
+          <div className="flex items-center gap-3 border-l border-slate-200 pl-6">
+            <a href="https://github.com/Eswar70" target="_blank" rel="noreferrer" className="social-button" title="GitHub"><FaGithub /></a>
+            <a href="https://www.linkedin.com/in/eswar-reddy-narreddy" target="_blank" rel="noreferrer" className="social-button" title="LinkedIn"><FaLinkedin /></a>
+            <a href="mailto:neswar7013@gmail.com" className="social-button" title="Gmail"><SiGmail /></a>
           </div>
         </div>
 
-        {/* Mobile Toggle */}
-        <div className="md:hidden text-2xl cursor-pointer text-primary" onClick={() => setIsOpen(!isOpen)}>
+        <button type="button" aria-label="Toggle navigation" className="inline-flex md:!hidden social-button" onClick={() => setIsOpen((open) => !open)}>
           {isOpen ? <FaTimes /> : <FaBars />}
-        </div>
+        </button>
+      </div>
       </div>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass overflow-hidden"
+            className="container-shell mt-2 overflow-hidden rounded-[28px] border border-slate-200/80 bg-white/92 shadow-[0_18px_50px_rgba(15,23,42,0.08)] backdrop-blur-xl md:hidden"
           >
-            <div className="flex flex-col items-center py-8 space-y-6">
+            <div className="flex flex-col gap-2 px-4 py-4">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className="text-lg font-medium hover:text-primary transition-colors"
+                  className="rounded-2xl px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-primary"
                 >
                   {link.name}
                 </a>
               ))}
-              <div className="flex space-x-6 pt-4 border-t border-white/10 w-full justify-center">
-                <a href="https://github.com/Eswar70" target="_blank" rel="noreferrer" className="text-2xl hover:text-primary"><FaGithub /></a>
-                <a href="https://www.linkedin.com/in/eswar-reddy-narreddy" target="_blank" rel="noreferrer" className="text-2xl hover:text-primary"><FaLinkedin /></a>
-                <a href="mailto:neswar7013@gmail.com" className="text-2xl hover:text-primary"><SiGmail /></a>
+              <div className="mt-2 flex items-center justify-center gap-3 border-t border-slate-200 pt-4">
+                <a href="https://github.com/Eswar70" target="_blank" rel="noreferrer" className="social-button"><FaGithub /></a>
+                <a href="https://www.linkedin.com/in/eswar-reddy-narreddy" target="_blank" rel="noreferrer" className="social-button"><FaLinkedin /></a>
+                <a href="mailto:neswar7013@gmail.com" className="social-button"><SiGmail /></a>
               </div>
             </div>
           </motion.div>

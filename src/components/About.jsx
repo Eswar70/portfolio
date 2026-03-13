@@ -3,25 +3,27 @@ import { motion } from 'framer-motion';
 
 const About = () => {
   return (
-    <section id="about">
-      <div className="grid md:grid-cols-2 gap-12 items-center">
+    <section id="about" className="section-shell">
+      <div className="container-shell">
+      <div className="grid items-start gap-6 lg:grid-cols-[1.15fr_0.85fr]">
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
+          className="section-card rounded-[2rem] p-6 sm:p-8 md:p-10"
         >
-          <h2 className="text-4xl font-bold mb-8 italic text-center md:text-left">About <span className="text-secondary">Me</span></h2>
-          <div className="space-y-6 text-gray-400 text-lg text-center md:text-left">
+          <span className="section-kicker">About Me</span>
+          <h2 className="section-heading mt-5 max-w-2xl">I bridge strong interface design with practical AI product delivery.</h2>
+          <div className="section-copy mt-6 space-y-5">
             <p>
-              Hey there! I'm <span className="text-white font-semibold">Eswar Reddy N</span>, a passionate frontend developer based in Andhra Pradesh, India. 
-              My journey into the world of web development started with a curiosity for how things work on the internet, which quickly evolved into a deep-seated passion for creating visually stunning and highly functional user interfaces.
+              I&apos;m <span className="font-semibold text-slate-900">Eswar Reddy N</span>, a frontend developer based in Andhra Pradesh, India, focused on turning technical product ideas into interfaces that feel structured, fast, and trustworthy.
             </p>
             <p>
-              I recently completed my <span className="text-white font-semibold">B.Tech in Electrical and Electronics Engineering</span>, but my heart always leaned towards software and technology. I've spent my time mastering modern frontend tools and exploring the fascinating world of AI-powered applications.
+              My background in <span className="font-semibold text-slate-900">Electrical and Electronics Engineering</span> gives me a systems mindset, and I apply that to modern frontend architecture, backend integration, and quality-driven delivery.
             </p>
             <p>
-              My goal is to bridge the gap between complex AI functionalities and intuitive user experiences. When I'm not coding, you'll likely find me exploring new UI trends or learning about latest advancements in full-stack development.
+              I&apos;m especially interested in AI-powered applications where usability matters as much as the model or backend, because product quality is decided at the user interaction layer.
             </p>
           </div>
         </motion.div>
@@ -31,28 +33,34 @@ const About = () => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative"
+          className="balanced-grid"
         >
-          <div className="glass p-8 rounded-2xl relative z-10 text-center md:text-left">
-            <h3 className="text-2xl font-bold mb-6 text-primary">My Vision</h3>
-            <div className="space-y-4 inline-block md:block text-left">
+          <div className="section-card rounded-[2rem] p-6 sm:p-8">
+            <h3 className="font-['Sora'] text-2xl font-bold text-slate-950">What I optimize for</h3>
+            <div className="mt-6 space-y-4 text-sm leading-7 text-slate-600 sm:text-base">
               <div className="flex items-start gap-4">
-                <div className="w-2 h-2 rounded-full bg-primary mt-2"></div>
+                <div className="mt-2 h-2.5 w-2.5 rounded-full bg-primary"></div>
                 <p>Build scalable AI-powered web applications.</p>
               </div>
               <div className="flex items-start gap-4">
-                <div className="w-2 h-2 rounded-full bg-secondary mt-2"></div>
+                <div className="mt-2 h-2.5 w-2.5 rounded-full bg-secondary"></div>
                 <p>Create seamless, intuitive user experiences.</p>
               </div>
               <div className="flex items-start gap-4">
-                <div className="w-2 h-2 rounded-full bg-accent mt-2"></div>
+                <div className="mt-2 h-2.5 w-2.5 rounded-full bg-accent"></div>
                 <p>Master the full stack and AI integration.</p>
               </div>
             </div>
           </div>
-          <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl"></div>
-          <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-secondary/10 rounded-full blur-3xl"></div>
+          <div className="section-card rounded-[2rem] p-6 sm:p-8">
+            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-primary">Current direction</p>
+            <p className="mt-4 font-['Sora'] text-3xl font-bold tracking-[-0.04em] text-slate-950">Clean systems. Sharp details. Reliable UX.</p>
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              The goal is not just to make interfaces look modern, but to make them feel intentional, readable, and dependable on every screen size.
+            </p>
+          </div>
         </motion.div>
+      </div>
       </div>
     </section>
   );

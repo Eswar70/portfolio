@@ -10,7 +10,9 @@ import Footer from '../components/Footer';
 
 const Home = () => {
   return (
-    <div className="relative">
+    <div className="app-shell">
+      <div className="decor-orb left-[-7rem] top-[8rem] h-56 w-56 bg-primary/20" />
+      <div className="decor-orb right-[-5rem] top-[24rem] h-64 w-64 bg-secondary/15" />
       <Navbar />
       <main>
         <Hero />
